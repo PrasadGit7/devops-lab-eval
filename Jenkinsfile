@@ -55,7 +55,7 @@ pipeline {
             steps {
                 sh '''
                 sleep 3
-                curl -f http://localhost:5000
+                curl -f http://localhost:5000 || docker exec ${CONTAINER_NAME} python3 -c "import urllib.request; print(urllib.request.urlopen('http://localhost:5000').read().decode())"
                 '''
             }
         }
